@@ -48,6 +48,7 @@ async def samac_all_modes_test(dut):
         ("fir_workload", (fir_a, fir_w))
     ]
 
+    dut.precision_mode.value = 0
     cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
 
     csv_file = open('rtl_trace.csv', 'w', newline='')
@@ -146,99 +147,40 @@ async def samac_all_modes_test(dut):
 
 @cocotb.test()
 async def samac_bypass_coverage_test(dut):
-    """Verify that setting precision_mode to 3'b111 engages the bypass and freezes tracking registers"""
-    print("\n[COCOTB] Launching Dedicated Exact Bypass Verification Path...")
-    
+    """Check that recovery bypass passes the raw product and freezes history."""
+    dut.precision_mode.value = 0
     cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
-    
     dut.rst_n.value = 0
     dut.hist_update_en.value = 0
     dut.actual_error.value = 0
-    await Timer(50, unit="ns")
-    dut.rst_n.value = 1
+    dut.a_approx_bits.value = 0
+    dut.w_approx_bits.value = 0
+    dut.a.value = 255
+    dut.w.value = 255
     await FallingEdge(dut.clk)
+    dut.rst_n.value = 1
+    dut.hist_update_en.value = 1
+    dut.actual_error.value = 64
+    await FallingEdge(dut.clk)
+    history = dut.u_recovery.error_hist_0
+    assert int(history.value) == 64
 
-    # Force precision mode window pins to look like 3'b111 exact bypass configuration
-    dut.a_approx_bits.value = 7 
-    dut.w_approx_bits.value = 7 
-    
-    dut.a.value = 0x5A
-    dut.w.value = 0x3C
+    dut.precision_mode.value = 7
+    dut.actual_error.value = 123
+    await FallingEdge(dut.clk)
+    assert int(history.value) == 64
+    assert int(dut.product.value) == int(dut.raw_product.value) == 255 * 255
 
-    # Step forward cleanly to settle combinational multiplexers
-    await RisingEdge(dut.clk)
-    await Timer(2, unit="ns")
-
-    raw_val = to_signed_16(int(dut.raw_product.value))
-    corrected_val = to_signed_16(int(dut.product.value))
-    
-    print(f"  -> Observed Raw Core Product Out: {raw_val}")
-    print(f"  -> Observed Corrected Top Out  : {corrected_val}")
-    
-    assert corrected_val == raw_val, f"Bypass Failure! Corrected ({corrected_val}) != Raw ({raw_val})"
-    print("[SUCCESS] Exact bypass verification passed. Logic matches perfectly.\n")
+    dut.precision_mode.value = 0
+    await FallingEdge(dut.clk)
+    assert int(history.value) == 123
 
 
-
- 
-    for approx_bits in [0, 1, 2, 3, 4, 5]:
-        dut.rst_n.value = 0
-        dut.hist_update_en.value = 0
-        dut.actual_error.value = 0
-        await Timer(20, unit="ns")
-        dut.rst_n.value = 1
-        await FallingEdge(dut.clk)
- 
-        np.random.seed(42)
-        WARMUP = 5000
-        a_warm = np.random.randint(-128, 128, size=WARMUP, dtype=np.int32)
-        w_warm = np.random.randint(-128, 128, size=WARMUP, dtype=np.int32)
-        last_err = 0
- 
-        dut.a_approx_bits.value = approx_bits
-        dut.w_approx_bits.value = approx_bits
- 
-        # Warm up the adaptive weights on representative random data
-        for i in range(WARMUP):
-            a8 = int(a_warm[i]) & 0xFF
-            w8 = int(w_warm[i]) & 0xFF
-            expected = a8 * w8
- 
-            dut.actual_error.value = last_err & 0xFFFF
-            dut.hist_update_en.value = 1 if i > 0 else 0
-            dut.a.value = a8
-            dut.w.value = w8
- 
-            await RisingEdge(dut.clk)
-            await Timer(100, unit="ps")
- 
-            post_str = str(dut.product.value).lower()
-            post = 0 if ('x' in post_str or 'z' in post_str) else int(dut.product.value) & 0xFFFF
-            last_err = expected - post
-            await FallingEdge(dut.clk)
- 
-        # Freeze weight adaptation, then sweep the full 256x256 grid
-        dut.hist_update_en.value = 0
-        lut = np.zeros((256, 256), dtype=np.int32)
-        for a8 in range(256):
-            for w8 in range(256):
-                dut.a.value = a8
-                dut.w.value = w8
-                await RisingEdge(dut.clk)
-                await Timer(100, unit="ps")
-                post_str = str(dut.product.value).lower()
-                post = 0 if ('x' in post_str or 'z' in post_str) else int(dut.product.value) & 0xFFFF
-                lut[a8, w8] = post
-                await FallingEdge(dut.clk)
- 
-        np.save(f"lut_corrected_bits{approx_bits}.npy", lut)
-        print(f"[LUT] Saved lut_corrected_bits{approx_bits}.npy")
- 
- 
 @cocotb.test()
 async def extract_corrected_lut_test(dut):
     """Dump a static (a,w)->product LUT AFTER LMS correction, at converged weights,
     for each approx_bits setting. Output: lut_corrected_bits{N}.npy"""
+    dut.precision_mode.value = 0
     cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
  
     for approx_bits in [0, 1, 2, 3, 4, 5]:
@@ -301,6 +243,7 @@ async def extract_raw_lut_test(dut):
     """Dump the UNCORRECTED (raw_product) LUT per approx_bits — this is your
     'approximate, no compensation' baseline. No warm-up needed since raw_product
     has no adaptive state at all. Output: lut_raw_bits{N}.npy"""
+    dut.precision_mode.value = 0
     cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
  
     dut.rst_n.value = 0
