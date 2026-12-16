@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*:Zone.Identifier
+sim_build/
+*.vvp
+*.vcd
+/results.xml
+/rtl_trace.csv
+.venv/

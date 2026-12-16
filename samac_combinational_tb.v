@@ -3,6 +3,7 @@
 module samac_combinational_tb (
     input  wire        clk,               // Passed up to python loop
     input  wire        rst_n,             // Passed up to python loop
+    input  wire [2:0]  precision_mode,
     input  wire [7:0]  a,
     input  wire [7:0]  w,
     input  wire [3:0]  a_approx_bits,
@@ -26,9 +27,7 @@ module samac_combinational_tb (
         .product(raw_product)
     );
 
-    // 2. Instantiate Error Recovery with explicit 16-bit width overrides 
     // and exact port mapping matching your RTL
-    // 2. Instantiate Error Recovery with bypass permanently turned off for the sweep
     error_recovery #(
         .WIDTH(16)
     ) u_recovery (
@@ -36,7 +35,7 @@ module samac_combinational_tb (
         .rst_n(rst_n),
         .approx_product(raw_product),
         .actual_error(actual_error),
-        .precision_mode(3'b000), // Permanently tied low to force active LMS correction
+        .precision_mode(precision_mode),
         .hist_update_en(hist_update_en),
         .corrected_product(product),
         .predicted_error(predicted_error),

@@ -1,9 +1,0 @@
-<testsuites name="results">
-  <testsuite name="all" package="all">
-    <property name="random_seed" value="1783940320" />
-    <testcase name="samac_all_modes_test" classname="samac_testbench" file="/home/sachin/samac__cnn/samac_testbench.py" lineno="29" time="12.875609159469604" sim_time_ns="1200245.0" ratio_time="93218.50214110124" />
-    <testcase name="samac_bypass_coverage_test" classname="samac_testbench" file="/home/sachin/samac__cnn/samac_testbench.py" lineno="147" time="26.907401084899902" sim_time_ns="4232345.0" ratio_time="157292.96882466806" />
-    <testcase name="extract_corrected_lut_test" classname="samac_testbench" file="/home/sachin/samac__cnn/samac_testbench.py" lineno="238" time="26.244044303894043" sim_time_ns="4232285.0" ratio_time="161266.49349437433" />
-    <testcase name="extract_raw_lut_test" classname="samac_testbench" file="/home/sachin/samac__cnn/samac_testbench.py" lineno="299" time="23.45044755935669" sim_time_ns="3932185.0" ratio_time="167680.59500984085" />
-  </testsuite>
-</testsuites>
