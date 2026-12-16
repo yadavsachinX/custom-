@@ -1,0 +1,18 @@
+[2026-07-09 13:11:47,268] [circa.py            :  71] [I] #################### START CIRCA ####################
+[2026-07-09 13:11:47,268] [circa.py            :  72] [I] Run Timestamp: 2026-07-09 13:11:47.268
+[2026-07-09 13:11:47,268] [circa.py            :  74] [I] Log codes:
+[2026-07-09 13:11:47,268] [circa.py            :  75] [D] [D] -- DEBUG
+[2026-07-09 13:11:47,268] [circa.py            :  76] [I] [I] -- INFO
+[2026-07-09 13:11:47,268] [circa.py            :  77] [W] [W] -- WARNING
+[2026-07-09 13:11:47,268] [circa.py            :  78] [E] [E] -- ERROR
+[2026-07-09 13:11:47,268] [circa.py            :  79] [C] [C] -- CRITICAL
+[2026-07-09 13:11:47,268] [circa.py            :  84] [I] #################### FRONT END ######################
+[2026-07-09 13:11:47,269] [front_end_factory.py:  45] [I] 	Creating FrontEnd instance
+[2026-07-09 13:11:47,270] [front_end_anno_cand.py:  49] [I] 			Init FrontEnd AnnotatedCandidates
+[2026-07-09 13:11:47,270] [front_end_anno_cand.py:  57] [D] 			Annotation key: 'approx_core.accumulator_core.approx_multiplier_array'
+[2026-07-09 13:11:47,270] [front_end_anno_cand.py:  64] [I] 			Init FrontEnd Done
+[2026-07-09 13:11:47,270] [front_end_anno_cand.py:  67] [I] 	Setup FrontEnd AnnotatedCandidates
+[2026-07-09 13:11:47,270] [front_end_anno_cand.py:  76] [D] 	Clean design path: '/home/sachin/samac/clean_orig_design'
+[2026-07-09 13:11:47,270] [front_end_anno_cand.py:  77] [D] 	Clean design: '/home/sachin/samac/clean_orig_design/clean_design'
+[2026-07-09 13:11:47,270] [front_end_anno_cand.py: 168] [I] 		Extract annotations and clean design
+[2026-07-09 13:11:47,280] [front_end_anno_cand.py: 230] [C] 		ERROR: There are no annotations in the Verilog design

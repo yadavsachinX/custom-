@@ -1,0 +1,944 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.65+57 (git sha1 9d0cdb855, clang++ 18.1.8 -fPIC -O3)
+
+-- Running command `read_verilog -D SYNTH_MODE_FORCE=3'b111 -sv approx_multi_8x8.v mixed_precision_multi.v; hierarchy -top mixed_precision_mult; proc; opt; fsm; opt; memory; opt; techmap; opt; abc -fast; stat' --
+
+1. Executing Verilog-2005 frontend: approx_multi_8x8.v
+Parsing SystemVerilog input from `approx_multi_8x8.v' to AST representation.
+Generating RTLIL representation for module `\approx_mult8x8'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: mixed_precision_multi.v
+Parsing SystemVerilog input from `mixed_precision_multi.v' to AST representation.
+Generating RTLIL representation for module `\mixed_precision_mult'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \mixed_precision_mult
+Used module:     \approx_mult8x8
+
+3.2. Analyzing design hierarchy..
+Top module:  \mixed_precision_mult
+Used module:     \approx_mult8x8
+Removed 0 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$mixed_precision_multi.v:109$429 in module mixed_precision_mult.
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 3 redundant assignments.
+Promoted 72 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\mixed_precision_mult.$proc$mixed_precision_multi.v:109$429'.
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\mixed_precision_mult.$proc$mixed_precision_multi.v:109$429'.
+     1/3: $0\actual_error_r[31:0]
+     2/3: $0\exact_product_r[31:0]
+     3/3: $0\product[31:0]
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$411'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$409'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$407'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$405'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$403'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$401'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$399'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$397'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$394'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$391'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$388'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$385'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$382'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$379'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$376'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$373'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$370'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$367'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$364'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$361'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$358'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$355'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$352'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$349'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$346'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$343'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$340'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$337'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$334'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$331'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$328'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$325'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$322'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$319'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$316'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$313'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$310'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$307'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$304'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$301'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$298'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$295'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$292'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$289'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$286'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$283'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$280'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$277'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$274'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$271'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$268'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$265'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$262'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$259'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$256'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$253'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$250'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$247'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$244'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$241'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$238'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$235'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$232'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$229'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$226'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$223'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$220'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$217'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$214'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$211'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$208'.
+Creating decoders for process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$205'.
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\approx_mult8x8.\row[7]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$411'.
+No latch inferred for signal `\approx_mult8x8.\row[6]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$409'.
+No latch inferred for signal `\approx_mult8x8.\row[5]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$407'.
+No latch inferred for signal `\approx_mult8x8.\row[4]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$405'.
+No latch inferred for signal `\approx_mult8x8.\row[3]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$403'.
+No latch inferred for signal `\approx_mult8x8.\row[2]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$401'.
+No latch inferred for signal `\approx_mult8x8.\row[1]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$399'.
+No latch inferred for signal `\approx_mult8x8.\row[0]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:41$397'.
+No latch inferred for signal `\approx_mult8x8.\pp[7] [7]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$394'.
+No latch inferred for signal `\approx_mult8x8.\pp[7] [6]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$391'.
+No latch inferred for signal `\approx_mult8x8.\pp[7] [5]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$388'.
+No latch inferred for signal `\approx_mult8x8.\pp[7] [4]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$385'.
+No latch inferred for signal `\approx_mult8x8.\pp[7] [3]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$382'.
+No latch inferred for signal `\approx_mult8x8.\pp[7] [2]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$379'.
+No latch inferred for signal `\approx_mult8x8.\pp[7] [1]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$376'.
+No latch inferred for signal `\approx_mult8x8.\pp[7] [0]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$373'.
+No latch inferred for signal `\approx_mult8x8.\pp[6] [7]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$370'.
+No latch inferred for signal `\approx_mult8x8.\pp[6] [6]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$367'.
+No latch inferred for signal `\approx_mult8x8.\pp[6] [5]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$364'.
+No latch inferred for signal `\approx_mult8x8.\pp[6] [4]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$361'.
+No latch inferred for signal `\approx_mult8x8.\pp[6] [3]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$358'.
+No latch inferred for signal `\approx_mult8x8.\pp[6] [2]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$355'.
+No latch inferred for signal `\approx_mult8x8.\pp[6] [1]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$352'.
+No latch inferred for signal `\approx_mult8x8.\pp[6] [0]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$349'.
+No latch inferred for signal `\approx_mult8x8.\pp[5] [7]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$346'.
+No latch inferred for signal `\approx_mult8x8.\pp[5] [6]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$343'.
+No latch inferred for signal `\approx_mult8x8.\pp[5] [5]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$340'.
+No latch inferred for signal `\approx_mult8x8.\pp[5] [4]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$337'.
+No latch inferred for signal `\approx_mult8x8.\pp[5] [3]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$334'.
+No latch inferred for signal `\approx_mult8x8.\pp[5] [2]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$331'.
+No latch inferred for signal `\approx_mult8x8.\pp[5] [1]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$328'.
+No latch inferred for signal `\approx_mult8x8.\pp[5] [0]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$325'.
+No latch inferred for signal `\approx_mult8x8.\pp[4] [7]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$322'.
+No latch inferred for signal `\approx_mult8x8.\pp[4] [6]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$319'.
+No latch inferred for signal `\approx_mult8x8.\pp[4] [5]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$316'.
+No latch inferred for signal `\approx_mult8x8.\pp[4] [4]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$313'.
+No latch inferred for signal `\approx_mult8x8.\pp[4] [3]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$310'.
+No latch inferred for signal `\approx_mult8x8.\pp[4] [2]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$307'.
+No latch inferred for signal `\approx_mult8x8.\pp[4] [1]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$304'.
+No latch inferred for signal `\approx_mult8x8.\pp[4] [0]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$301'.
+No latch inferred for signal `\approx_mult8x8.\pp[3] [7]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$298'.
+No latch inferred for signal `\approx_mult8x8.\pp[3] [6]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$295'.
+No latch inferred for signal `\approx_mult8x8.\pp[3] [5]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$292'.
+No latch inferred for signal `\approx_mult8x8.\pp[3] [4]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$289'.
+No latch inferred for signal `\approx_mult8x8.\pp[3] [3]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$286'.
+No latch inferred for signal `\approx_mult8x8.\pp[3] [2]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$283'.
+No latch inferred for signal `\approx_mult8x8.\pp[3] [1]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$280'.
+No latch inferred for signal `\approx_mult8x8.\pp[3] [0]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$277'.
+No latch inferred for signal `\approx_mult8x8.\pp[2] [7]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$274'.
+No latch inferred for signal `\approx_mult8x8.\pp[2] [6]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$271'.
+No latch inferred for signal `\approx_mult8x8.\pp[2] [5]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$268'.
+No latch inferred for signal `\approx_mult8x8.\pp[2] [4]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$265'.
+No latch inferred for signal `\approx_mult8x8.\pp[2] [3]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$262'.
+No latch inferred for signal `\approx_mult8x8.\pp[2] [2]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$259'.
+No latch inferred for signal `\approx_mult8x8.\pp[2] [1]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$256'.
+No latch inferred for signal `\approx_mult8x8.\pp[2] [0]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$253'.
+No latch inferred for signal `\approx_mult8x8.\pp[1] [7]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$250'.
+No latch inferred for signal `\approx_mult8x8.\pp[1] [6]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$247'.
+No latch inferred for signal `\approx_mult8x8.\pp[1] [5]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$244'.
+No latch inferred for signal `\approx_mult8x8.\pp[1] [4]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$241'.
+No latch inferred for signal `\approx_mult8x8.\pp[1] [3]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$238'.
+No latch inferred for signal `\approx_mult8x8.\pp[1] [2]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$235'.
+No latch inferred for signal `\approx_mult8x8.\pp[1] [1]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$232'.
+No latch inferred for signal `\approx_mult8x8.\pp[1] [0]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$229'.
+No latch inferred for signal `\approx_mult8x8.\pp[0] [7]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$226'.
+No latch inferred for signal `\approx_mult8x8.\pp[0] [6]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$223'.
+No latch inferred for signal `\approx_mult8x8.\pp[0] [5]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$220'.
+No latch inferred for signal `\approx_mult8x8.\pp[0] [4]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$217'.
+No latch inferred for signal `\approx_mult8x8.\pp[0] [3]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$214'.
+No latch inferred for signal `\approx_mult8x8.\pp[0] [2]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$211'.
+No latch inferred for signal `\approx_mult8x8.\pp[0] [1]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$208'.
+No latch inferred for signal `\approx_mult8x8.\pp[0] [0]' from process `\approx_mult8x8.$proc$approx_multi_8x8.v:34$205'.
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\mixed_precision_mult.\product' using process `\mixed_precision_mult.$proc$mixed_precision_multi.v:109$429'.
+  created $adff cell `$procdff$436' with positive edge clock and positive level reset.
+Creating register for signal `\mixed_precision_mult.\exact_product_r' using process `\mixed_precision_mult.$proc$mixed_precision_multi.v:109$429'.
+  created $adff cell `$procdff$441' with positive edge clock and positive level reset.
+Creating register for signal `\mixed_precision_mult.\actual_error_r' using process `\mixed_precision_mult.$proc$mixed_precision_multi.v:109$429'.
+  created $adff cell `$procdff$446' with positive edge clock and positive level reset.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `mixed_precision_mult.$proc$mixed_precision_multi.v:109$429'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:41$411'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:41$409'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:41$407'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:41$405'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:41$403'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:41$401'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:41$399'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:41$397'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$394'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$391'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$388'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$385'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$382'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$379'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$376'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$373'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$370'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$367'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$364'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$361'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$358'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$355'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$352'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$349'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$346'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$343'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$340'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$337'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$334'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$331'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$328'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$325'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$322'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$319'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$316'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$313'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$310'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$307'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$304'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$301'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$298'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$295'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$292'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$289'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$286'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$283'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$280'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$277'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$274'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$271'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$268'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$265'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$262'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$259'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$256'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$253'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$250'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$247'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$244'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$241'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$238'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$235'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$232'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$229'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$226'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$223'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$220'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$217'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$214'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$211'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$208'.
+Removing empty process `approx_mult8x8.$proc$approx_multi_8x8.v:34$205'.
+Cleaned up 0 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_precision_mult.
+<suppressed ~14 debug messages>
+Optimizing module approx_mult8x8.
+<suppressed ~10 debug messages>
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_precision_mult.
+Optimizing module approx_mult8x8.
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_precision_mult'.
+Computing hashes of 17 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Computing hashes of 15 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\approx_mult8x8'.
+Computing hashes of 386 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+Computing hashes of 274 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+<suppressed ~336 debug messages>
+Removed a total of 114 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_precision_mult..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \approx_mult8x8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~130 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_precision_mult.
+  Optimizing cells in module \approx_mult8x8.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_precision_mult'.
+Computing hashes of 15 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Finding identical cells in module `\approx_mult8x8'.
+Computing hashes of 274 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_precision_mult..
+Finding unused cells or wires in module \approx_mult8x8..
+Removed 4 unused cells and 351 unused wires.
+<suppressed ~8 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_precision_mult.
+Optimizing module approx_mult8x8.
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_precision_mult..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \approx_mult8x8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~130 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_precision_mult.
+  Optimizing cells in module \approx_mult8x8.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_precision_mult'.
+Computing hashes of 11 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Finding identical cells in module `\approx_mult8x8'.
+Computing hashes of 274 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+Removed a total of 0 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_precision_mult..
+Finding unused cells or wires in module \approx_mult8x8..
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_precision_mult.
+Optimizing module approx_mult8x8.
+
+5.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing FSM pass (extract and optimize FSM).
+
+6.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+6.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_precision_mult..
+Finding unused cells or wires in module \approx_mult8x8..
+
+6.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_precision_mult.
+Optimizing module approx_mult8x8.
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_precision_mult'.
+Computing hashes of 11 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Finding identical cells in module `\approx_mult8x8'.
+Computing hashes of 274 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+Removed a total of 0 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_precision_mult..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \approx_mult8x8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~130 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_precision_mult.
+  Optimizing cells in module \approx_mult8x8.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_precision_mult'.
+Computing hashes of 11 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Finding identical cells in module `\approx_mult8x8'.
+Computing hashes of 274 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_precision_mult..
+Finding unused cells or wires in module \approx_mult8x8..
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_precision_mult.
+Optimizing module approx_mult8x8.
+
+7.9. Finished fast OPT passes. (There is nothing left to do.)
+
+8. Executing MEMORY pass.
+
+8.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+8.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+8.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+8.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+8.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_precision_mult..
+Finding unused cells or wires in module \approx_mult8x8..
+
+8.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+8.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+8.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_precision_mult..
+Finding unused cells or wires in module \approx_mult8x8..
+
+8.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_precision_mult.
+Optimizing module approx_mult8x8.
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_precision_mult'.
+Computing hashes of 11 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Finding identical cells in module `\approx_mult8x8'.
+Computing hashes of 274 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+Removed a total of 0 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_precision_mult..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \approx_mult8x8..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~130 debug messages>
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_precision_mult.
+  Optimizing cells in module \approx_mult8x8.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_precision_mult'.
+Computing hashes of 11 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Finding identical cells in module `\approx_mult8x8'.
+Computing hashes of 274 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+Removed a total of 0 cells.
+
+9.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_precision_mult..
+Finding unused cells or wires in module \approx_mult8x8..
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_precision_mult.
+Optimizing module approx_mult8x8.
+
+9.9. Finished fast OPT passes. (There is nothing left to do.)
+
+10. Executing TECHMAP pass (map to technology primitives).
+
+10.1. Executing Verilog-2005 frontend: /home/sachin/Utils/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/home/sachin/Utils/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+10.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=18:B_WIDTH=18:A_WIDTH=18:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=18:B_WIDTH=18:A_WIDTH=18:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=18:B_WIDTH=18:A_WIDTH=18:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_or.
+Running "alumacc" on wrapper $extern:wrap:$lt:Y_WIDTH=1:B_WIDTH=4:A_WIDTH=32:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:Y_WIDTH=1:B_WIDTH=4:A_WIDTH=32:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:Y_WIDTH=1:B_WIDTH=4:A_WIDTH=32:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$86918417b1d705351097c6e77e8f74c668cf6343\_90_alu for cells of type $alu.
+Using template $paramod$12350b8c8422a70d10b7db4eaae1202a7148b784\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010010 for cells of type $lcu.
+Using extmapper simplemap for cells of type $or.
+Running "alumacc" on wrapper $extern:wrap:$mul:Y_WIDTH=32:B_WIDTH=16:A_WIDTH=16:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:Y_WIDTH=32:B_WIDTH=16:A_WIDTH=16:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:Y_WIDTH=32:B_WIDTH=16:A_WIDTH=16:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$mul:Y_WIDTH=16:B_WIDTH=8:A_WIDTH=8:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:Y_WIDTH=16:B_WIDTH=8:A_WIDTH=8:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:Y_WIDTH=16:B_WIDTH=8:A_WIDTH=8:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$mul:Y_WIDTH=17:B_WIDTH=9:A_WIDTH=8:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:Y_WIDTH=17:B_WIDTH=9:A_WIDTH=8:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:Y_WIDTH=17:B_WIDTH=9:A_WIDTH=8:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=18:B_WIDTH=17:A_WIDTH=17:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=18:B_WIDTH=17:A_WIDTH=17:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=18:B_WIDTH=17:A_WIDTH=17:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$mul:Y_WIDTH=16:B_WIDTH=8:A_WIDTH=8:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:Y_WIDTH=16:B_WIDTH=8:A_WIDTH=8:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:Y_WIDTH=16:B_WIDTH=8:A_WIDTH=8:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=32:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=32:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=32:B_SIGNED=1:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=32:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=32:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=32:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \activation * \weight (16x16 bits, signed)
+  add \activation [15:8] * \weight [15:8] (8x8 bits, signed)
+  add { 1'0 \weight [7:0] } * \activation [15:8] (9x8 bits, signed)
+  add { 1'0 \activation [7:0] } * \weight [15:8] (9x8 bits, signed)
+Using template $paramod$5e21cfa2ff6d644e10a0fc1dcdb22e5eb183bcd3\_90_alu for cells of type $alu.
+  add \activation [7:0] * \weight [7:0] (8x8 bits, unsigned)
+Using template $paramod$2653f68ddb8eab7b1907b4a20767b72a824a7a36\_90_alu for cells of type $alu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010001 for cells of type $fa.
+Using template $paramod$3bb72ad0665cdca279bbc49ed6a39f403f16497f\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010001 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~5625 debug messages>
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_precision_mult.
+<suppressed ~3468 debug messages>
+Optimizing module approx_mult8x8.
+<suppressed ~7889 debug messages>
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_precision_mult'.
+Computing hashes of 4922 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Computing hashes of 4484 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Computing hashes of 4298 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Computing hashes of 4160 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Computing hashes of 4072 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Computing hashes of 3998 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Computing hashes of 3940 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Computing hashes of 3902 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Computing hashes of 3886 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Computing hashes of 3866 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Computing hashes of 3864 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Computing hashes of 3862 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Computing hashes of 3860 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Computing hashes of 3859 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+<suppressed ~3189 debug messages>
+Finding identical cells in module `\approx_mult8x8'.
+Computing hashes of 1468 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+Computing hashes of 944 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+Computing hashes of 916 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+Computing hashes of 914 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+<suppressed ~1662 debug messages>
+Removed a total of 1617 cells.
+
+11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_precision_mult..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \approx_mult8x8..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_precision_mult.
+  Optimizing cells in module \approx_mult8x8.
+Performed a total of 0 changes.
+
+11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_precision_mult'.
+Computing hashes of 3859 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Finding identical cells in module `\approx_mult8x8'.
+Computing hashes of 914 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+Removed a total of 0 cells.
+
+11.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_precision_mult..
+Finding unused cells or wires in module \approx_mult8x8..
+Removed 412 unused cells and 5120 unused wires.
+<suppressed ~414 debug messages>
+
+11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_precision_mult.
+<suppressed ~4 debug messages>
+Optimizing module approx_mult8x8.
+
+11.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_precision_mult..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \approx_mult8x8..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_precision_mult.
+  Optimizing cells in module \approx_mult8x8.
+Performed a total of 0 changes.
+
+11.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_precision_mult'.
+Computing hashes of 3599 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Finding identical cells in module `\approx_mult8x8'.
+Computing hashes of 758 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+Removed a total of 0 cells.
+
+11.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_precision_mult..
+Finding unused cells or wires in module \approx_mult8x8..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+11.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_precision_mult.
+Optimizing module approx_mult8x8.
+
+11.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_precision_mult..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \approx_mult8x8..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_precision_mult.
+  Optimizing cells in module \approx_mult8x8.
+Performed a total of 0 changes.
+
+11.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_precision_mult'.
+Computing hashes of 3599 cells of `\mixed_precision_mult'.
+Finding duplicate cells in `\mixed_precision_mult'.
+Finding identical cells in module `\approx_mult8x8'.
+Computing hashes of 758 cells of `\approx_mult8x8'.
+Finding duplicate cells in `\approx_mult8x8'.
+Removed a total of 0 cells.
+
+11.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_precision_mult..
+Finding unused cells or wires in module \approx_mult8x8..
+
+11.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_precision_mult.
+Optimizing module approx_mult8x8.
+
+11.23. Finished fast OPT passes. (There is nothing left to do.)
+
+12. Executing ABC pass (technology mapping using ABC).
+
+12.1. Extracting gate netlist of module `\mixed_precision_mult' to `<abc-temp-dir>/input.blif'..
+
+12.1.1. Executed ABC.
+Extracted 3535 gates and 3567 wires to a netlist network with 32 inputs and 64 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled May 21 2026 05:31:40)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+
+12.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      307
+ABC RESULTS:            ANDNOT cells:     1206
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:              NAND cells:       71
+ABC RESULTS:               NOR cells:      210
+ABC RESULTS:               NOT cells:      193
+ABC RESULTS:                OR cells:      314
+ABC RESULTS:             ORNOT cells:      153
+ABC RESULTS:              XNOR cells:      420
+ABC RESULTS:               XOR cells:      790
+ABC RESULTS:              ZERO cells:        2
+ABC RESULTS:        internal signals:     3471
+ABC RESULTS:           input signals:       32
+ABC RESULTS:          output signals:       64
+Removing temp directory.
+
+12.2. Extracting gate netlist of module `\approx_mult8x8' to `<abc-temp-dir>/input.blif'..
+
+12.2.1. Executed ABC.
+Extracted 704 gates and 760 wires to a netlist network with 55 inputs and 80 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled May 21 2026 05:31:40)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+
+12.2.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       91
+ABC RESULTS:            ANDNOT cells:      265
+ABC RESULTS:               MUX cells:       16
+ABC RESULTS:              NAND cells:       20
+ABC RESULTS:               NOR cells:       23
+ABC RESULTS:               NOT cells:       37
+ABC RESULTS:                OR cells:      108
+ABC RESULTS:             ORNOT cells:       13
+ABC RESULTS:              XNOR cells:       26
+ABC RESULTS:               XOR cells:      107
+ABC RESULTS:        internal signals:      625
+ABC RESULTS:           input signals:       55
+ABC RESULTS:          output signals:       80
+Removing temp directory.
+Removing global temp directory.
+
+13. Printing statistics.
+
+=== mixed_precision_mult ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     4403 wires
+    10250 wire bits
+       38 public wires
+      570 public wire bits
+        7 ports
+      101 port bits
+     3729 cells
+     1206   $_ANDNOT_
+      307   $_AND_
+       64   $_DFF_PN0_
+        1   $_MUX_
+       71   $_NAND_
+      210   $_NOR_
+      193   $_NOT_
+      153   $_ORNOT_
+      314   $_OR_
+      420   $_XNOR_
+      790   $_XOR_
+
+=== approx_mult8x8 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1277 wires
+     3206 wire bits
+      203 public wires
+      566 public wire bits
+        6 ports
+       41 port bits
+      760 cells
+      265   $_ANDNOT_
+       91   $_AND_
+       16   $_MUX_
+       20   $_NAND_
+       23   $_NOR_
+       37   $_NOT_
+       13   $_ORNOT_
+      108   $_OR_
+       26   $_XNOR_
+      107   $_XOR_
+       54   approx_3to2_compressor
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     3729 mixed_precision_mult
+
+        +----------Count including submodules.
+        | 
+     4403 wires
+    10250 wire bits
+       38 public wires
+      570 public wire bits
+        7 ports
+      101 port bits
+        - memories
+        - memory bits
+        - processes
+     3729 cells
+     1206   $_ANDNOT_
+      307   $_AND_
+       64   $_DFF_PN0_
+        1   $_MUX_
+       71   $_NAND_
+      210   $_NOR_
+      193   $_NOT_
+      153   $_ORNOT_
+      314   $_OR_
+      420   $_XNOR_
+      790   $_XOR_
+
+End of script. Logfile hash: 5e11aaefbc, time: 0.69s, user: 0.38s, system: 0.06s, MEM: 50.89 MB peak
+Yosys 0.65+57 (git sha1 9d0cdb855, clang++ 18.1.8 -fPIC -O3)
+Time spent: 40% 1x abc (0 sec), 16% 20x opt_expr (0 sec), ...

@@ -1,0 +1,17 @@
+# Yosys Automation Script for SAMAC Characterization
+
+# 1. Load all source design paths
+read_verilog -sv approx_multi_8x8.v error_recovery.v leading_zero_detector.v mixed_precision_multi.v precision_selector.v samac_top.v sparcity.v a.v
+
+# 2. Elaborate top module with Mode 0 Parameter
+chparam -set LAYER_CONFIG_DEFAULT 3'b111 samac_top
+hierarchy -top samac_top
+
+# 3. Standard Optimization Pass (Crucial: This shrinks the circuit for approximate modes!)
+proc; opt; fsm; opt; memory; opt; techmap; opt
+
+# 4. Map to generic gate library to count exact cell areas
+abc -fast
+
+# 5. Print out the area resource report
+stat
