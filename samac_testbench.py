@@ -5,6 +5,14 @@ import numpy as np
 import json
 import os
 import csv
+from pathlib import Path
+
+
+def save_lut(filename, table):
+    output = Path(os.environ.get("SAMAC_LUT_DIR", "sim_build/luts"))
+    output.mkdir(parents=True, exist_ok=True)
+    np.save(output / filename, table)
+
 
 def generate_fir_workload(num_samples):
     np.random.seed(42)
@@ -234,7 +242,7 @@ async def extract_corrected_lut_test(dut):
                 await FallingEdge(dut.clk)
                 
  
-        np.save(f"lut_corrected_bits{approx_bits}.npy", lut)
+        save_lut(f"lut_corrected_bits{approx_bits}.npy", lut)
         print(f"[LUT] Saved lut_corrected_bits{approx_bits}.npy")
  
  
@@ -269,6 +277,6 @@ async def extract_raw_lut_test(dut):
                 lut[a8, w8] = raw
                 await FallingEdge(dut.clk)
  
-        np.save(f"lut_raw_bits{approx_bits}.npy", lut)
+        save_lut(f"lut_raw_bits{approx_bits}.npy", lut)
         print(f"[LUT] Saved lut_raw_bits{approx_bits}.npy")
  

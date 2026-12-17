@@ -7,3 +7,4 @@ sim_build/
 /results.xml
 /rtl_trace.csv
 .venv/
+.ipynb_checkpoints/
