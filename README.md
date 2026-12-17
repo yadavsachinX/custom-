@@ -17,6 +17,19 @@ python -m pip install jupyterlab numpy matplotlib
 python -m jupyterlab notebooks/samac.ipynb
 ```
 
+## AdaPT and CNN inference
+
+The optional [AdaPT dependency](https://github.com/dimdano/adapt/tree/f0ffc2c20684eae7c063410d608c9846d806041e) provides PyTorch kernels for approximate arithmetic. In a fresh checkout, fetch the pinned revision and check the submodule status.
+
+```bash
+git submodule update --init -- adapt
+git submodule status -- adapt
+```
+
+The expected commit starts with `f0ffc2c`. AdaPT’s [LUT conversion notebook](https://github.com/dimdano/adapt/blob/f0ffc2c20684eae7c063410d608c9846d806041e/tools/LUT_convert.ipynb) generates C headers for custom multipliers. Check the signed operand mapping before using the unsigned tables from this repository.
+
+The original CNN evaluation notebook, trained checkpoint reference, preprocessing settings and custom kernel changes are still needed to reproduce the inference experiment. The [classification plot](accuracy_graph.py) compares full-feature and amplitude-only classifiers in a separate [signal distinguishability experiment](security_distinguishability_experiment.py). Its percentages measure a different task from CNN inference.
+
 ## Archived workload results
 
 Each entry averages the absolute difference from the reference product over 250,000 samples. Lower values indicate closer agreement.
